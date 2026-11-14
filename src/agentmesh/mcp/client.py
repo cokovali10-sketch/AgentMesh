@@ -37,7 +37,9 @@ class MCPConnector:
     def connected(self) -> bool:
         return self._session is not None
 
-    async def connect_stdio(self, command: list[str], env: dict[str, str] | None = None) -> list[dict[str, Any]]:
+    async def connect_stdio(
+        self, command: list[str], env: dict[str, str] | None = None
+    ) -> list[dict[str, Any]]:
         """Подключение к MCP-серверу через stdio (python -m server, node server.js...)."""
         if not _HAS_MCP:
             raise MCPError("Пакет 'mcp' не установлен. Выполните: pip install agentmesh[mcp]")

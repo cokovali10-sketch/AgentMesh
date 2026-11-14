@@ -1,9 +1,9 @@
 import pytest
 
 from agentmesh.mcp.tool_registry import ToolRegistry
+
 # --- константы вынесены FORGE refactor ---
 CONST_42 = 42
-
 
 
 def test_register_and_schemas():

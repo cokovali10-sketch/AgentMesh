@@ -35,7 +35,9 @@ def build_default_registry() -> LLMRegistry:
     if os.getenv("OPENAI_API_KEY"):
         reg.register("openai", OpenAICompatClient(model=os.getenv("OPENAI_MODEL", "gpt-4o-mini")))
     if os.getenv("ANTHROPIC_API_KEY"):
-        reg.register("anthropic", AnthropicClient(model=os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-latest")))
+        reg.register(
+            "anthropic", AnthropicClient(model=os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-latest"))
+        )
     return reg
 
 

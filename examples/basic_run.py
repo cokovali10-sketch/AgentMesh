@@ -9,8 +9,8 @@ import asyncio
 
 from agentmesh.core.message import Message, Role
 from agentmesh.core.orchestrator import Orchestrator
-from agentmesh.core.router import Router
 from agentmesh.core.planner import plan
+from agentmesh.core.router import Router
 
 
 class ScriptedLLM:
@@ -24,7 +24,9 @@ class ScriptedLLM:
             (m.content for m in reversed(messages) if m.role == Role.USER),
             "задача",
         )
-        return Message(role=Role.ASSISTANT, content=f"[{self.tag}] обработал: {last_user[:60]}", sender=self.tag)
+        return Message(
+            role=Role.ASSISTANT, content=f"[{self.tag}] обработал: {last_user[:60]}", sender=self.tag
+        )
 
 
 async def main() -> None:
@@ -46,8 +48,7 @@ async def main() -> None:
     print(f"Загрузка: {orch.stats()['load']}")
 
 
-from agentmesh.core.agent import Agent  # noqa: E402
-
+from agentmesh.core.agent import Agent
 
 if __name__ == "__main__":
     asyncio.run(main())

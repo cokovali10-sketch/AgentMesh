@@ -43,7 +43,9 @@ class ToolRegistry:
             "_external": False,
         }
 
-    def register_mcp(self, name: str, description: str, input_schema: dict[str, Any], caller: ToolFunc) -> None:
+    def register_mcp(
+        self, name: str, description: str, input_schema: dict[str, Any], caller: ToolFunc
+    ) -> None:
         """Зарегистрировать внешний MCP-инструмент."""
         self.tools[name] = {
             "type": "function",

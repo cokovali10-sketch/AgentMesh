@@ -1,8 +1,8 @@
 from agentmesh.core.memory import Memory
 from agentmesh.core.message import Message, Role
+
 # --- константы вынесены FORGE refactor ---
 CONST_3 = 3
-
 
 
 def _msg(sender: str, content: str) -> Message:

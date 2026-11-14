@@ -11,9 +11,9 @@ import re
 from pathlib import Path
 
 from agentmesh.mcp.tool_registry import ToolRegistry
+
 # --- константы вынесены FORGE refactor ---
 CONST_20000 = 20000
-
 
 
 def register_builtins(registry: ToolRegistry, workspace: str = ".") -> None:
@@ -91,5 +91,9 @@ def register_builtins(registry: ToolRegistry, workspace: str = ".") -> None:
         "http_get",
         http_get,
         "Выполняет HTTP GET-запрос и возвращает текст ответа",
-        {"type": "object", "properties": {"url": {"type": "string"}, "timeout": {"type": "number"}}, "required": ["url"]},
+        {
+            "type": "object",
+            "properties": {"url": {"type": "string"}, "timeout": {"type": "number"}},
+            "required": ["url"],
+        },
     )

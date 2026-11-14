@@ -20,7 +20,9 @@ async def test_agent_with_tool_loop():
         return {"got": kw}
 
     reg = ToolRegistry()
-    reg.register("echo", echo, "вернёт аргументы", {"type": "object", "properties": {"x": {"type": "string"}}})
+    reg.register(
+        "echo", echo, "вернёт аргументы", {"type": "object", "properties": {"x": {"type": "string"}}}
+    )
 
     llm = FakeLLM(
         [
@@ -40,7 +42,9 @@ async def test_agent_tool_arguments_parsed():
         return {"got": kw}
 
     reg = ToolRegistry()
-    reg.register("echo", echo, "вернёт аргументы", {"type": "object", "properties": {"x": {"type": "string"}}})
+    reg.register(
+        "echo", echo, "вернёт аргументы", {"type": "object", "properties": {"x": {"type": "string"}}}
+    )
 
     msg = tool_response("echo", "call_1")
     msg.tool_calls = [{"id": "call_1", "name": "echo", "arguments": '{"x":"hello"}'}]

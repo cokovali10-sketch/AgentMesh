@@ -95,6 +95,7 @@ from agentmesh.agents.factory import researcher, coder, critic
 from agentmesh.core.router import Router
 from agentmesh.llm.providers import OpenAICompatClient
 
+
 async def main():
     llm = OpenAICompatClient(model="gpt-4o-mini")
 
@@ -104,15 +105,19 @@ async def main():
     router.register(critic(llm))
 
     orch = Orchestrator(router)
-    p = plan("Develop a product launch plan", [
-        "Research the market",
-        "Propose MVP features",
-        "Assess risks",
-    ])
+    p = plan(
+        "Develop a product launch plan",
+        [
+            "Research the market",
+            "Propose MVP features",
+            "Assess risks",
+        ],
+    )
     await orch.run(p)
 
     for task in p.tasks:
         print(f"[{task.agent}] {task.title} -> {task.status.value}")
+
 
 asyncio.run(main())
 ```

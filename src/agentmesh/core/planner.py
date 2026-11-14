@@ -53,11 +53,7 @@ class Plan:
         return next((t for t in self.tasks if t.id == task_id), None)
 
     def next_ready(self, done_ids: set[str]) -> list[Task]:
-        return [
-            t
-            for t in self.tasks
-            if t.status == TaskStatus.PENDING and t.ready(done_ids)
-        ]
+        return [t for t in self.tasks if t.status == TaskStatus.PENDING and t.ready(done_ids)]
 
     def estimate(self) -> int:
         return len(self.tasks)

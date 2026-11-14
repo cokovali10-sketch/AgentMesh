@@ -15,6 +15,7 @@ from typing import Any, Protocol
 from agentmesh.core.memory import Memory
 from agentmesh.core.message import Message, Role
 from agentmesh.mcp.tool_registry import ToolRegistry
+
 # --- константы вынесены FORGE refactor ---
 CONST_0_7 = 0.7
 

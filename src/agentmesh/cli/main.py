@@ -33,7 +33,9 @@ def _require_client() -> OpenAICompatClient:
         from agentmesh.llm.providers import AnthropicClient
 
         if isinstance(client, AnthropicClient):
-            console.print("[yellow]Anthropic-клиент в CLI пока поддерживается через --model openai-совместимости.[/yellow]")
+            console.print(
+                "[yellow]Anthropic-клиент в CLI пока поддерживается через --model openai-совместимости.[/yellow]"
+            )
     return client
 
 
