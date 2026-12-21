@@ -85,14 +85,16 @@ class MCPConnector:
         if not self._session:
             raise MCPError("Сессия MCP не инициализирована")
 
-        async def _call(name: str, **kwargs: Any) -> Any:
-            result = await self._session.call_tool(name, kwargs)
-            parts = [r.text for r in result.content if getattr(r, "type", None) == "text"]
-            return "\n".join(parts) or str(result)
-
         for t in self._tools:
-            registry.register_mcp(t["name"], t["description"], t["input_schema"], _call)
-            log.info("MCP-инструмент подключён: %s.%s", self.name, t["name"])
+            tool_name = t["name"]
+
+            async def _call(_name: str = tool_name, **kwargs: Any) -> Any:
+                result = await self._session.call_tool(_name, kwargs)
+                parts = [r.text for r in result.content if getattr(r, "type", None) == "text"]
+                return "\n".join(parts) or str(result)
+
+            registry.register_mcp(tool_name, t["description"], t["input_schema"], _call)
+            log.info("MCP-инструмент подключён: %s.%s", self.name, tool_name)
 
     async def close(self) -> None:
         if self._session:

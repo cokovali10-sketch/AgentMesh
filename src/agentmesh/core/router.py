@@ -43,5 +43,10 @@ class Router:
         self.active[least_loaded] = self.active.get(least_loaded, 0) + 1
         return self.pool[least_loaded]
 
+    def release(self, agent_name: str) -> None:
+        """Уменьшить счётчик активных задач агента."""
+        if agent_name in self.active:
+            self.active[agent_name] = max(0, self.active[agent_name] - 1)
+
     def stats(self) -> dict[str, int]:
         return dict(self.active)

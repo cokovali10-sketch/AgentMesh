@@ -22,7 +22,7 @@ async def test_orchestrator_executes_plan():
     p = plan("задача", ["найди данные", "оцени"])
     await orch.run(p)
     assert all(t.status == TaskStatus.DONE for t in p.tasks)
-    assert router.active.get("researcher", 0) >= 1
+    assert router.active.get("researcher", 0) == 0
 
 
 @pytest.mark.asyncio

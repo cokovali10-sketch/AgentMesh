@@ -6,7 +6,9 @@
 
 from __future__ import annotations
 
+import ast
 import json
+import operator
 import re
 from pathlib import Path
 
@@ -18,16 +20,21 @@ CONST_20000 = 20000
 
 def register_builtins(registry: ToolRegistry, workspace: str = ".") -> None:
     """Зарегистрировать безопасные встроенные инструменты."""
+    ws_root = Path(workspace).resolve()
 
     def read_file(path: str) -> str:
-        p = Path(path)
+        p = (ws_root / path).resolve()
+        if not p.is_relative_to(ws_root):
+            return f"Доступ запрещён (вне workspace): {path}"
         if not p.is_file():
             return f"Файл не найден: {path}"
         text = p.read_text(encoding="utf-8", errors="replace")
         return text[:CONST_20000]
 
     def list_files(path: str = ".") -> str:
-        p = Path(path)
+        p = (ws_root / path).resolve()
+        if not p.is_relative_to(ws_root):
+            return f"Доступ запрещён (вне workspace): {path}"
         if not p.is_dir():
             return f"Папка не найдена: {path}"
         entries = []
@@ -43,12 +50,37 @@ def register_builtins(registry: ToolRegistry, workspace: str = ".") -> None:
             return f"Некорректный regex: {exc}"
         return json.dumps(matches[:50], ensure_ascii=False)
 
+    _bin_ops = {
+        ast.Add: operator.add,
+        ast.Sub: operator.sub,
+        ast.Mult: operator.mul,
+        ast.Div: operator.truediv,
+        ast.FloorDiv: operator.floordiv,
+        ast.Mod: operator.mod,
+        ast.Pow: operator.pow,
+    }
+    _unary_ops = {
+        ast.UAdd: operator.pos,
+        ast.USub: operator.neg,
+    }
+
+    def _eval_node(node: ast.AST) -> int | float:
+        if isinstance(node, ast.Expression):
+            return _eval_node(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in _bin_ops:
+            return _bin_ops[type(node.op)](_eval_node(node.left), _eval_node(node.right))
+        if isinstance(node, ast.UnaryOp) and type(node.op) in _unary_ops:
+            return _unary_ops[type(node.op)](_eval_node(node.operand))
+        raise ValueError(f"Неподдерживаемое выражение: {ast.dump(node)}")
+
     def calculate(expression: str) -> str:
-        safe = re.sub(r"[^0-9+\-*/().\s]", "", expression)
-        if not safe:
+        if not expression or not expression.strip():
             return "Пустое выражение"
         try:
-            return str(eval(safe, {"__builtins__": {}}, {}))
+            tree = ast.parse(expression.strip(), mode="eval")
+            return str(_eval_node(tree))
         except Exception as exc:  # noqa: BLE001
             return f"Ошибка: {exc}"
 

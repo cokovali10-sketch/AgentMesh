@@ -68,6 +68,9 @@ class Orchestrator:
                         log.exception("Задача %s упала", task.id)
                         task.result = {"error": str(exc)}
                         task.status = TaskStatus.FAILED
+                    finally:
+                        if agent is not None:
+                            self.router.release(agent.name)
 
             await asyncio.gather(*(_exec(t, sem) for t in ready))
             done.update(t.id for t in ready)
